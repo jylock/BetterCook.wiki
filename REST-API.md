@@ -21,7 +21,7 @@ Server renders "pages/recipe1.html" with {{.username}} in template data
 
 ## /comments
 ### GET
-- Requires param with key `recipe`, whose value is the recipe ID
+- Requires param with key `recipe`, whose value is the recipe name
 - Returns a JSON array of comments
 - Comment data structure
 ```
