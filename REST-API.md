@@ -30,6 +30,7 @@ type Comment struct {
 	Rating int
 	Text   string
 }
+- Initial comments data is loaded from "comments/comments.json"
 ```
 - Example
 ```
