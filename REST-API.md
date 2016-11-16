@@ -44,3 +44,17 @@ Server returns
 - Requires form-data with key `recipe` string, `rating` int, `comment` string
 - Should only be called by a logged in user
 - Server saves the comment for this `recipe`
+
+## /store
+### POST
+- Requires form-data `key` and `value`
+- Stores the KV pair into user storage
+- Can only be used to store strings
+
+### GET
+- Requires param `key`
+- Server returns the value stored under the `key`
+- Example
+```
+GET /store?key=favorites
+```
