@@ -1,0 +1,45 @@
+## /page
+### GET
+- Requires param `page`, whose value is the page file name in pages folder, without `.html`
+- Example
+```
+GET /page?page=recipe1
+```
+Server renders "pages/recipe1.html" with {{.username}} in template data
+
+## /login
+### GET
+- Gets the login page, "templates/login.html"
+
+### POST
+- Requires form-data with key `username`
+- Logs user in (without auth) and sets `login-session` cookie
+
+## /logout
+### GET
+- Logs user out and clears `login-session` cookie
+
+## /comments
+### GET
+- Requires param with key `recipe`, whose value is the recipe ID
+- Returns a JSON array of comments
+- Comment data structure
+```
+type Comment struct {
+	User   string
+	Rating int
+	Text   string
+}
+```
+- Example
+```
+GET /comments?recipe=Recipe1
+```
+Server returns
+```
+[{"User":"liam","Rating":3,"Text":"pretty average"},{"User":"goat","Rating":4,"Text":"meh"}]
+```
+### POST
+- Requires form-data with key `recipe` string, `rating` int, `comment` string
+- Should only be called by a logged in user
+- Server saves the comment for this `recipe`
