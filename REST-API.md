@@ -1,11 +1,11 @@
-## /page
+## /template
 ### GET
-- Requires param `page`, whose value is the page file name in pages folder, without `.html`
+- Requires param `page`, whose value is the page file name in "templates" folder, without `.html`
 - Example
 ```
-GET /page?page=recipe1
+GET /template?page=recipe1
 ```
-Server renders "pages/recipe1.html" with {{.username}} in template data
+Server renders "templates/recipe1.html" with {{.username}} in template data
 
 ## /login
 ### GET
