@@ -50,9 +50,11 @@ GET /store?key=favorites
 - Server returns `/templates/thumbnail_template.html`
 
 ## /recipecomments
+### GET
 - Requires param `recipe`, the ID of the recipe
 - Server returns `/templates/comments_template.html`
 
 ## /allrecipes
+### GET
 - No param required
 - Server returns all recipes in a JSON array
