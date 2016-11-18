@@ -49,6 +49,11 @@ GET /store?key=favorites
 - Requires param `recipe`, the ID of the recipe
 - Server returns `/templates/thumbnail_template.html`
 
+## /recipebudget
+### GET
+- Requires param `recipe`, the ID of the recipe
+- Server returns `/templates/budget_template.html`
+
 ## /recipecomments
 ### GET
 - Requires param `recipe`, the ID of the recipe
