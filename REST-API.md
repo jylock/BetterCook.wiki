@@ -20,26 +20,6 @@ Server renders "templates/recipe1.html" with {{.username}} in template data
 - Logs user out and clears `login-session` cookie
 
 ## /comments
-### GET
-- Requires param with key `recipe`, whose value is the recipe name
-- Returns a JSON array of comments
-- Comment data structure
-```
-type Comment struct {
-	User   string
-	Rating int
-	Text   string
-}
-```
-- Initial comments data is loaded from "comments/comments.json"
-- Example
-```
-GET /comments?recipe=Recipe1
-```
-Server returns
-```
-[{"User":"liam","Rating":3,"Text":"pretty average"},{"User":"goat","Rating":4,"Text":"meh"}]
-```
 ### POST
 - Requires form-data with key `recipe` string, `rating` int, `comment` string
 - Should only be called by a logged in user
@@ -58,3 +38,21 @@ Server returns
 ```
 GET /store?key=favorites
 ```
+
+## /recipe
+### GET
+- Requires param `recipe`, the ID of the recipe
+- Server returns `/templates/recipe_template.html`
+
+## /recipethumbnail
+### GET
+- Requires param `recipe`, the ID of the recipe
+- Server returns `/templates/thumbnail_template.html`
+
+## /recipecomments
+- Requires param `recipe`, the ID of the recipe
+- Server returns `/templates/comments_template.html`
+
+## /allrecipes
+- No param required
+- Server returns all recipes in a JSON array
